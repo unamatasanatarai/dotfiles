@@ -17,6 +17,7 @@ while read -r from to; do
             exit 1
         }
     fi
+    mkdir -p "${to%/*}"
     echo "linking $from $to"
     ln -sf "$from" "$to" || {
         echo "Failed to link $from to $to"
@@ -30,4 +31,5 @@ $HOME/.config/bash/inputrc $HOME/.inputrc
 $HOME/.config/bash/bash_logout $HOME/.bash_logout
 $REPO_ROOT/configs/bin $HOME/bin
 $HOME/.config/vim/vimrc $HOME/.vimrc
+$REPO_ROOT/configs/claude/CLAUDE.md $HOME/.claude/CLAUDE.md
 EOF
