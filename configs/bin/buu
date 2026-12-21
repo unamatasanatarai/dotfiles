@@ -6,11 +6,22 @@ rm -rf "$(brew --cache)"
 echo "Updating Homebrew"
 brew update
 
-echo "Upgrading casks"
-brew upgrade --cask --greedy
+if (($#)); then
+	echo "Upgrading $*"
+	brew upgrade --greedy "$@"
+else
+	echo "Upgrading casks"
+	brew upgrade --cask --greedy
 
-echo "Upgrading formulae"
-brew upgrade --formula
+	echo "Upgrading formulae"
+	brew upgrade --formula
+fi
 
 echo "Cleaning up"
 brew cleanup --prune=all -s
+
+echo "Removing quarantine"
+prefix=$(brew --prefix)
+for dir in /Applications ~/Applications "$prefix/Caskroom" "$prefix/Cellar"; do
+	[[ -d $dir ]] && xattr -r -d com.apple.quarantine "$dir" 2>/dev/null
+done
