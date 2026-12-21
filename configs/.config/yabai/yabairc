@@ -36,4 +36,17 @@ yabai -m rule --add label="Software Update" title="Software Update" manage=off
 yabai -m rule --add label="System Preferences" app="^System Preferences$" title=".*" manage=off
 yabai -m rule --add app="^square-clicker$" manage=off
 
+yabai -m rule --add label=cc-find     app="^ClassicCommander$" title="^ClassicCommander - Find Files$" manage=off
+yabai -m rule --add label=cc-sync     app="^ClassicCommander$" title="^ClassicCommander - Synchronize directories$" manage=off
+yabai -m rule --add label=cc-sync-ok  app="^ClassicCommander$" title="^ClassicCommander - Synchronize$" manage=off
+yabai -m rule --add label=cc-diff     app="^ClassicCommander$" title="^ClassicCommander - Compare: " manage=off
+yabai -m rule --add label=cc-lister   app="^ClassicCommander$" title="^ClassicCommander - Lister - " manage=off
+yabai -m rule --add label=cc-queue    app="^ClassicCommander$" title="^ClassicCommander - Queue$" manage=off
+yabai -m rule --add label=cc-options  app="^ClassicCommander$" title="^ClassicCommander - Options$" manage=off
+yabai -m rule --add label=cc-ftp      app="^ClassicCommander$" title="^ClassicCommander - Connect to FTP server$" manage=off
+yabai -m rule --add label=cc-ftp-edit app="^ClassicCommander$" title="^ClassicCommander - Connection settings$" manage=off
+yabai -m rule --add label=cc-copy     app="^ClassicCommander$" title="^ClassicCommander - (Copy|Move)$" manage=off
+yabai -m rule --add label=cc-rename   app="^ClassicCommander$" title="^ClassicCommander - Multi-Rename Tool$" manage=off
+yabai -m rule --add label=cc-exists   app="^ClassicCommander$" title="^ClassicCommander - Target file exists$" manage=off
+
 echo "yabai configuration loaded.."
