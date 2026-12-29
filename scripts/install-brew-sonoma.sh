@@ -2,39 +2,43 @@
 REPO_ROOT="$(cd -- "${BASH_SOURCE[0]%/*}/.." && pwd -P)"
 
 if ! command -v brew &>/dev/null; then
-	echo "Homebrew is not installed. Installing Homebrew..."
+    echo "Homebrew is not installed. Installing Homebrew..."
 
-	echo "==> The Homebrew installer requires administrator privileges."
-	echo "==> Please enter your Mac password when prompted to authenticate sudo."
+    echo "==> The Homebrew installer requires administrator privileges."
+    echo "==> Please enter your Mac password when prompted to authenticate sudo."
 
-	sudo -v || {
-		echo "Sudo authentication failed"
-		exit 1
-	}
+    sudo -v || {
+        echo "Sudo authentication failed"
+        exit 1
+    }
 
-	brew_install=$(mktemp) || exit 1
-	trap 'rm -f "$brew_install"' EXIT
+    brew_install=$(mktemp) || exit 1
+    trap 'rm -f "$brew_install"' EXIT
 
-	curl -fsSL -o "$brew_install" https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh || {
-		echo "Failed to download Homebrew installer"
-		exit 1
-	}
+    curl -fsSL -o "$brew_install" https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh || {
+        echo "Failed to download Homebrew installer"
+        exit 1
+    }
 
-	if ! NONINTERACTIVE=1 bash "$brew_install"; then
-		echo "Error: Failed to install Homebrew." >&2
-		exit 1
-	fi
+    if ! NONINTERACTIVE=1 bash "$brew_install"; then
+        echo "Error: Failed to install Homebrew." >&2
+        exit 1
+    fi
 
-	if [[ -x /opt/homebrew/bin/brew ]]; then
-		eval "$(/opt/homebrew/bin/brew shellenv)"
-	elif [[ -x /usr/local/bin/brew ]]; then
-		eval "$(/usr/local/bin/brew shellenv)"
-	fi
+    if [[ -x /opt/homebrew/bin/brew ]]; then
+        eval "$(/opt/homebrew/bin/brew shellenv)"
+    elif [[ -x /usr/local/bin/brew ]]; then
+        eval "$(/usr/local/bin/brew shellenv)"
+    fi
 fi
 
-brew tap nikitabobko/tap
-echo "==> Installing nikitabobko/tap/aerospace..."
-brew install --cask nikitabobko/tap/aerospace || {
-	echo "Failed to install aerospace"
-	exit 1
-}
+if brew list --cask aerospace &>/dev/null; then
+    echo "==> aerospace is already installed."
+else
+    brew tap nikitabobko/tap
+    echo "==> Installing nikitabobko/tap/aerospace..."
+    brew install --cask nikitabobko/tap/aerospace || {
+        echo "Failed to install aerospace"
+        exit 1
+    }
+fi

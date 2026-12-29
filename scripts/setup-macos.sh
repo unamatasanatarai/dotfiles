@@ -337,10 +337,10 @@ sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setloggingmode on || exit
 sudo /usr/libexec/ApplicationFirewall/socketfilterfw --setstealthmode on || exit 1
 echo "Firewall enabled with logging and stealth mode"
 
-# Prevent Time Machine from asking to use new disks for backup
+# Disable Time Machine and prevent it from asking to use new disks for backup
 sudo tmutil disable || true
 defaults write com.apple.TimeMachine DoNotOfferNewDisksForBackup -bool true || exit 1
-echo "Disabled Time Machine new disk offers"
+echo "Disabled Time Machine and new disk offers"
 
 # Require a password immediately after sleep or screensaver begins
 defaults write com.apple.screensaver askForPassword -int 1 || exit 1

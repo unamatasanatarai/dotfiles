@@ -20,5 +20,5 @@ else
     printf "New branch detected.\n"
 fi
 
-git push -u origin "$CURRENT_BRANCH"
 rm -f "$TMP_P"
+git push -u origin "$CURRENT_BRANCH"

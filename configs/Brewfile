@@ -1,5 +1,5 @@
 tap "asmvik/formulae"
-brew "skhd"
+brew "asmvik/formulae/skhd"
 brew "bash"
 brew "coreutils"
 brew "ffmpeg"

@@ -21,27 +21,11 @@ os_major="${os_vers%%.*}"
 
 if [[ "$os_major" == "12" ]]; then
     printf "==> macOS 12 detected. Installing MacPorts and yabai...\n"
-    
+
     if ! ./scripts/install-brew-monterey.sh; then exit 1; fi
     if ! ./scripts/install-macports.sh; then exit 1; fi
-    
-    cd configs/.config/skhd || exit 1
-    [[ -e skhdrc || -L skhdrc ]] && unlink skhdrc
-    if ! ln -sf skhdrc-monterey skhdrc; then
-        printf "Error: Failed to link skhdrc-monterey\n" >&2
-        exit 1
-    fi
-    cd - >/dev/null || exit 1
 else
     printf "==> macOS newer than 12 detected. Installing brew only with aerospace...\n"
-    
+
     if ! ./scripts/install-brew-sonoma.sh; then exit 1; fi
-    
-    cd configs/.config/skhd || exit 1
-    [[ -e skhdrc || -L skhdrc ]] && unlink skhdrc
-    if ! ln -sf skhdrc-sonoma skhdrc; then
-        printf "Error: Failed to link skhdrc-sonoma\n" >&2
-        exit 1
-    fi
-    cd - >/dev/null || exit 1
 fi

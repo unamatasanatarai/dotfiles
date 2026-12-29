@@ -1,4 +1,4 @@
 #!/usr/bin/env bash
 
-gic "$@"
+gic "$@" || exit 1
 gip

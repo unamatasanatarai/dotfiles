@@ -10,5 +10,5 @@ if [[ -z "$CURRENT_BRANCH" ]]; then
     exit 1
 fi
 
-git pull origin "$CURRENT_BRANCH"
 rm -f "$TMP_L"
+git pull origin "$CURRENT_BRANCH"

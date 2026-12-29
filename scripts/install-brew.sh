@@ -32,8 +32,12 @@ if ! command -v brew &>/dev/null; then
     fi
 fi
 
-echo "==> Installing apps from Brewfile..."
-brew bundle install --file="$REPO_ROOT/configs/Brewfile" --no-upgrade || {
-    echo "Failed to install apps from Brewfile"
-    exit 1
-}
+if brew bundle check --file="$REPO_ROOT/configs/Brewfile" --no-upgrade &>/dev/null; then
+    echo "==> Brewfile already satisfied."
+else
+    echo "==> Installing apps from Brewfile..."
+    brew bundle install --file="$REPO_ROOT/configs/Brewfile" --no-upgrade || {
+        echo "Failed to install apps from Brewfile"
+        exit 1
+    }
+fi
