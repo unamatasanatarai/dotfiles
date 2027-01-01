@@ -16,5 +16,6 @@
 ## How to work
 - KISS: no new abstractions, classes or config unless I ask. If you think one is needed, ask first.
 - When I paste a review or audit and say "fix", fix critical and high findings first, run tests after each, and list what you skipped.
+- For non-trivial changes: plan first and wait for my approval, then implement, then have a separate agent review the diff and fix critical/high findings before saying done. No extra plan/review files.
 - Before saying a UI change is done, check it against the project's design system doc if one exists.
 - When I ask to "explain", "suggest" or "discuss", answer only. Don't change code.
